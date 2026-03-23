@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="treningovyplan.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <title>Training Planner</title>
+
+
+</head>
+
+<body>
+
+
+    <div class="hero">
+        <div class="mobile-header">
+            <p style="padding-left: 10%; flex: 1;"><b><a href="/index.html">FitCesta</a></b></p>
+            <button class="burger-menu" id="burger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="mobile-nav" id="mobile-nav">
+            <a href="/PrehladCvikov.html">Prehľad cvikov</a>
+            <a href="/TreningovyPlan.html">Treningový plán</a>
+            <a href="/Kalorimeter.html">Kalorimeter</a>
+            <a href="/Onas.html">O nás</a>
+        </div>
+        <div class="nav-links">
+            <div class="header">
+                <p style="padding-right: 45%; padding-left: 50px;"><b><a href="/index.html">FitCesta</a></b></p>
+                <a href="/PrehladCvikov.html">
+                    <p>Prehľad cvikov</p>
+                </a>
+                <a href="/TreningovyPlan.html">
+                    <p style="color: #574619;">Treningový plán</p>
+                </a>
+                <a href="/Kalorimeter.html">
+                    <p>Kalorimeter</p>
+                </a>
+                <a href="/Onas.html">
+                    <p style="margin-right: 60px;">O nás</p>
+                </a>
+                <a href="/index.html"> <img class="logo"
+                        src="/obraz/Screenshot_2026-02-24_122527-removebg-preview(1).png" alt="logo"></a>
+            </div>
+        </div>
+
+        <table style="margin-top: 7vw;">
+            <tr>
+                <th></th>
+                <th>Pondelok</th>
+                <th>Utorok</th>
+                <th>Streda</th>
+                <th>Štvrtok</th>
+                <th>Piatok</th>
+                <th>Sobota</th>
+                <th>Nedela</th>
+            </tr>
+
+            <tr>
+                <td class="row-label">Prvý cvik</td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+            </tr>
+            <tr>
+                <td class="row-label">Druhý cvik</td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+            </tr>
+            <tr>
+                <td class="row-label">Tretí cvik</td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+            </tr>
+            <tr>
+                <td class="row-label">Štvrtý cvik</td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+            </tr>
+            <tr>
+                <td class="row-label">Piaty cvik</td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+            </tr>
+            <tr>
+                <td class="row-label">Šiesty cvik</td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+            </tr>
+            <tr>
+                <td class="row-label">Siedmy cvik</td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+                <td class="dropzone"></td>
+            </tr>
+        </table>
+        <button class="reset">RESET</button>
+
+        <h2 style="margin-left: 5%;">Cviky</h2>
+
+        <div id="group-buttons" style="margin-bottom: 12px; margin-left: 5%;">
+            <button class="group-btn" data-group="hrudnik">Hrudník</button>
+            <button class="group-btn" data-group="chrbat">Chrbát</button>
+            <button class="group-btn" data-group="ruky">Ruky</button>
+            <button class="group-btn" data-group="brucho">Brucho</button>
+            <button class="group-btn" data-group="nohy">Nohy</button>
+        </div>
+
+        <div id="bubble-container" class="dropzone"></div>
+
+        <script>
+            //menu mobil
+            const burgerMenu = document.getElementById('burger-menu');
+            const mobileNav = document.getElementById('mobile-nav');
+
+            burgerMenu.addEventListener('click', function () {
+                mobileNav.classList.toggle('active');
+                burgerMenu.classList.toggle('active');
+            });
+            // Local Storage Functions
+            function getTrainingPlanData() {
+                const trainingPlan = {};
+                const table = document.querySelector('table');
+                const rows = table.querySelectorAll('tbody tr');
+
+                rows.forEach((row, rowIndex) => {
+                    const cells = row.querySelectorAll('td.dropzone');
+                    trainingPlan[rowIndex] = [];
+
+                    cells.forEach(cell => {
+                        const exerciseBubble = cell.querySelector('.exercise-bubble');
+                        trainingPlan[rowIndex].push(exerciseBubble ? exerciseBubble.textContent : null);
+                    });
+                });
+
+                return trainingPlan;
+            }
+
+            function saveTrainingPlan() {
+                const trainingPlan = getTrainingPlanData();
+                localStorage.setItem('trainingPlan', JSON.stringify(trainingPlan));
+            }
+
+            function loadTrainingPlan() {
+                const savedPlan = localStorage.getItem('trainingPlan');
+                if (!savedPlan) return;
+
+                const trainingPlan = JSON.parse(savedPlan);
+                const table = document.querySelector('table');
+                const rows = table.querySelectorAll('tbody tr');
+
+                rows.forEach((row, rowIndex) => {
+                    const cells = row.querySelectorAll('td.dropzone');
+
+                    cells.forEach((cell, cellIndex) => {
+                        if (trainingPlan[rowIndex] && trainingPlan[rowIndex][cellIndex]) {
+                            const exerciseName = trainingPlan[rowIndex][cellIndex];
+                            const bubble = document.createElement("div");
+                            bubble.className = "exercise-bubble";
+                            bubble.draggable = true;
+                            bubble.textContent = exerciseName;
+
+                            bubble.addEventListener("dragstart", e => {
+                                dragged = bubble;
+                                e.dataTransfer.setData("text/plain", "");
+                            });
+
+                            cell.appendChild(bubble);
+                        }
+                    });
+                });
+            }
+
+            const bubbleGroups = {
+                hrudnik: ["Push-ups", "Bench Press", "Chest Fly", "Incline Press", "Chest dips", "Chest Press Machine", "High-to-Low Cable Fly", "Low-to-High Cable Fly", "Pec Deck Machine",],
+                chrbat: ["Deadlift", "Pull-ups", "Chin-ups", "Bent-over Rows", "Lat Pulldowns", "Seated Rows", "Chest Supported Seated Rows", "T-Bar Rows", "Seated Rear Flyes"],
+                ruky: ["Bicep Curls", "Hammer Curls", "Concentration Curls", "Preacher Curl Bench", "Overhead Tricep Extension", "Tricep Pushdowns", "Tricep Dips", "Shoulder Press", "Lateral Raises", "Front Raises"],
+                brucho: ["Plank", "Crunches", "Leg Raises", "Russian Twists", "Bicycle Crunches", "Cable Crunches"],
+                nohy: ["Squats", "Hack Squat Machine", "Deadlift", "Sumo Deadlifts", "Bulgarian Split Squats", "Lunges", "Leg Press", "Leg Extensions", "Leg Curls", "Hip Thrusts", "Goblet Squats", "Box Jumps", "Calf Raises", "Hip adduction machine"]
+            };
+
+            const bubbleContainer = document.getElementById("bubble-container");
+            const groupButtons = document.querySelectorAll(".group-btn");
+
+            function loadBubbles(group) {
+                bubbleContainer.innerHTML = "";
+
+                bubbleGroups[group].forEach(name => {
+                    const bubble = document.createElement("div");
+                    bubble.className = "exercise-bubble";
+                    bubble.draggable = true;
+                    bubble.textContent = name;
+
+                    bubble.addEventListener("dragstart", e => {
+                        dragged = bubble;
+                        e.dataTransfer.setData("text/plain", "");
+                    });
+
+                    bubbleContainer.appendChild(bubble);
+                });
+            }
+
+            groupButtons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    groupButtons.forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    loadBubbles(btn.dataset.group);
+                });
+            });
+
+            groupButtons[0].classList.add("active");
+            loadBubbles("hrudnik");
+
+            const dropzones = document.querySelectorAll('.dropzone');
+            let dragged = null;
+
+            dropzones.forEach(zone => {
+                zone.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    zone.classList.add('drop-hover');
+                });
+
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('drop-hover');
+                });
+
+                zone.addEventListener('drop', () => {
+                    zone.classList.remove('drop-hover');
+                    if (dragged) {
+                        if (zone.tagName === "TD") {
+                            zone.innerHTML = "";
+                        }
+                        zone.appendChild(dragged);
+                        saveTrainingPlan();
+                    }
+                });
+            });
+
+            // Load training plan when page loads
+            window.addEventListener('DOMContentLoaded', () => {
+                loadTrainingPlan();
+            });
+
+            // Reset button functionality
+            const resetButton = document.querySelector('.reset');
+            resetButton.addEventListener('click', () => {
+                // Clear all exercise bubbles from table dropzones
+                const tableDropzones = document.querySelectorAll('table .dropzone');
+                tableDropzones.forEach(zone => {
+                    zone.innerHTML = '';
+                });
+
+                // Clear localStorage
+                localStorage.removeItem('trainingPlan');
+            });
+        </script>
+
+        <h1 style="margin-top: 100px; color: #D4AF37; font-size: 50px;">Ako si správne vybrať workout split</h1>
+        <div class="uvod">
+            <p>Najlepší workout split je ten ktorý ti umožní ovládnuť vaše telo tak, aby ste vyčerpali konkrétne svaly
+                a potom ich nechali zotaviť sa, zatiaľ čo budete trénovať iné svalové skupiny.</p><br>
+            <p>V najzákladnejšom zmysle sa rozdelenie tréningu vytvorí na základe:
+            <ul>
+                <li>Koľko dní v týždni budeš trénovať (t. j. 3, 4 alebo 5 dní v týždni)</li>
+                <li>Cieľové svaly pre každý tréning (napr. hrudník, ramená a triceps pre jeden z tréningových dní)</li>
+                <li>Objem a intenzita tréningu (t. j. počet sérií a opakovaní pre každý cvik)</li>
+            </ul>
+            </p>
+            <h2>Najlepšie workout splity</h2>
+            <div class="centrovanie">
+                <h3>1. FULL BODY WORKOUT SPLIT</h3>
+                <img class="obrazok" src="./obraz/fullbody.png" alt="fullbody">
+                <p>Pri tréningu celého tela sa nemusíte nevyhnutne zameriavať na každú svalovú skupinu, ale precvičujete
+                    celé telo. V priebehu týždňa by ste mali vykonať aspoň jedno alebo dve cvičenia, ktoré sa špecificky
+                    zameriavajú na určitú svalovú skupinu, t. j. v jednom z tréningov by ste mali mať drepy zamerané na
+                    kvadricepsy, bench press na hrudník, shoulder press na ramená atď.</p>
+                <ul>
+                    <li>
+                        Cvičenie celého tela sa najlepšie vykonáva v 2, 3 alebo 4-dňovom rozvrhu.</li>
+                    <li>Medzi jednotlivými tréningami si vždy doprajte deň odpočinku. Tréningy celého tela zaťažujú
+                        celkový
+                        nervový systém, a to aj pre začiatočníkov, ktorí nezdvíhajú ťažké váhy.</li>
+                    <li>Každý týždeň musíte zasiahnuť všetky hlavné svalové skupiny. Tréningy si rozdeľte tak, aby ste
+                        počas
+                        týždňa vykonávali všetky hlavné zložené zdvihy.</li>
+
+                </ul>
+                <p>Ukážka treningu:</p>
+                <ol>
+
+                    <li> Bench Press: 4 sets x 6-12 reps</li>
+                    <li>Pull Ups: 3 sets x max reps</li>
+                    <li>Split Squats: 3 sets x 8-12 reps each side</li>
+                    <li>Planks: 3 sets x 30-60 second holds</li>
+
+                </ol>
+                <!-- upper lower workout split -->
+                <h3>2. UPPER LOWER WORKOUT SPLIT</h3>
+                <div class="obrazocky">
+                    <img class="obr" src="./obraz/upperbodyupper.png" alt="upper">
+                    <img class="obr" src="./obraz/lowerbody.png" alt="lower">
+                </div>
+                <p>Rozdelenie na hornú a dolnú časť zahŕňa rozdelenie tréningu na dni hornej časti tela a dni dolnej
+                    časti
+                    tela. V dňoch hornej časti tela budete trénovať všetky hlavné svaly hornej časti tela a v dňoch
+                    dolnej
+                    časti tela budete trénovať všetky hlavné svaly dolnej časti tela. </p>
+                <p style="margin-top: -15px;">
+                    Najbežnejšie rozdelenie upper lower workoutu je 4 dni.
+                </p>
+                <p>Ukážka treningu:</p>
+                <p>Upper Body Workout</p>
+                <ol>
+
+                    <li>Bench Press: 3-5 sets x 3-6 reps</li>
+                    <li>Overhead Press: 3-5 sets x 5-8 reps</li>
+                    <li>Rear Delt Fly: 2-3 sets x 10-15 reps</li>
+                    <li>Trap Raises: 2-3 sets x 8-12+ reps</li>
+                    <li>Bicep Curls: 2-3 sets x 8-15 reps</li>
+
+                </ol>
+                <p>Lower Body Workout</p>
+                <ol>
+
+                    <li>Squats: 5 sets x 3-6 reps</li>
+                    <li>Split Squats: 2-3 sets x 8-12 reps</li>
+                    <li>Hip Thrust: 2-3 sets x 8-12+ reps</li>
+                    <li>Leg Curls: 2-3 sets x 10-20 reps</li>
+                    <li>Calf Raises: 2-3 sets x 10-20 reps</li>
+                </ol>
+
+
+            </div>
+        </div>
+
+        <!-- bottom -->
+        <footer class="footer">
+            <div class="footer-content">
+
+                <div class="footer-box">
+                    <h3>FitCesta</h3>
+                    <p>Tvoja fitness cesta začína tu. <br> Tréning, jedlo a progres na jednom mieste.</p>
+                </div>
+
+                <div class="footer-box">
+                    <h4>Menu</h4>
+                    <a href="/PrehladCvikov.html">Prehľad cvikov</a>
+                    <a href="/TreningovyPlan.html">Tréningový plán</a>
+                    <a href="/Kalorimeter.html">Kalorimeter</a>
+                    <a href="/Onas.html">O nás</a>
+                </div>
+
+                <div class="footer-box">
+                    <h4>Kontakt</h4>
+                    <p>info@fitcesta.sk</p>
+                    <p>Slovensko 🇸🇰</p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 FitCesta. Všetky práva vyhradené.
+            </div>
+        </footer>
+
+
+</body>
+
+</html>

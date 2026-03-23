@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="prehladcvikov.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prehlad cvikov</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- mobile header -->
+    <div class="mobile-header">
+        <p style="padding-left: 10%; flex: 1;"><b><a href="/index.html">FitCesta</a></b></p>
+        <button class="burger-menu" id="burger-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="/PrehladCvikov.html">Prehľad cvikov</a>
+        <a href="/TreningovyPlan.html">Treningový plán</a>
+        <a href="/Kalorimeter.html">Kalorimeter</a>
+        <a href="/Onas.html">O nás</a>
+    </div>
+    <div class="nav-links">
+        <div class="header">
+            <p style="padding-right: 45%; padding-left: 50px;"><b><a href="/index.html">FitCesta</a></b></p>
+            <a href="/PrehladCvikov.html">
+                <p style="color: #574619;">Prehľad cvikov</p>
+            </a>
+            <a href="/TreningovyPlan.html">
+                <p>Treningový plán</p>
+            </a>
+            <a href="/Kalorimeter.html">
+                <p>Kalorimeter</p>
+            </a>
+            <a href="/Onas.html">
+                <p style="margin-right: 60px;">O nás</p>
+            </a>
+            <a href="/index.html">
+                <img class="logo" src="/obraz/Screenshot_2026-02-24_122527-removebg-preview(1).png" alt="logo">
+            </a>
+        </div>
+    </div>
+    <div class="row">
+        <div style="justify-content: left;" class="vyber">
+
+            <div class="box">
+                <h3>Hrudník</h3>
+                <p>Cviky na hrudník.</p>
+            </div>
+
+            <div class="box">
+                <h3>Chrbát</h3>
+                <p>Cviky na chrbtové svaly.</p>
+            </div>
+
+            <div class="box">
+                <h3>Ruky</h3>
+                <p>Biceps a triceps.</p>
+            </div>
+
+            <div class="box">
+                <h3>Brucho</h3>
+                <p>Core a brušné svaly.</p>
+            </div>
+
+            <div class="box">
+                <h3>Nohy</h3>
+                <p>Dolná časť tela.</p>
+            </div>
+
+        </div>
+
+        <div class="details" id="details"></div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+
+            <h2 id="modalTitle"></h2>
+            <p id="modalDesc"></p>
+
+            <iframe id="modalVideo" width="100%" height="315" src="" frameborder="0" allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <script>
+        //menu mobil
+        const burgerMenu = document.getElementById('burger-menu');
+        const mobileNav = document.getElementById('mobile-nav');
+
+        burgerMenu.addEventListener('click', function () {
+            mobileNav.classList.toggle('active');
+            burgerMenu.classList.toggle('active');
+        });
+
+        const exerciseData = {
+            0: [
+                { name: "Push-up", desc: "Základný cvik na hrudník a tricepsy.", video: "https://www.youtube.com/embed/IODxDxX7oi4" },
+                { name: "Bench Press", desc: "Silový cvik s činkou na hrudník.", video: "https://www.youtube.com/embed/rT7DgCr-3pg" },
+                { name: "Chest Fly", desc: "Izolovaný cvik na hrudník.", video: "https://www.youtube.com/embed/eozdVDA78K0" },
+                { name: "Incline Dumbbell Press", desc: "Cvik na hornú časť hrudníka.", video: "https://www.youtube.com/embed/8iPEnn-ltC8" },
+                { name: "Chest dips", desc: "Cvik na spodnú časť hrudníka.", video: "https://www.youtube.com/embed/2z8JmcrW-As" },
+                { name: "Chest Press Machine", desc: "Strojový cvik na hrudník.", video: "https://www.youtube.com/embed/sqNwDkUU_Ps" },
+                { name: "High-to-Low Cable Fly", desc: "Cvik na spodnú časť hrudníka s kladkou.", video: "https://www.youtube.com/embed/taI4XduLpTk" },
+                { name: "Low-to-High Cable Fly", desc: "Cvik na hornú časť hrudníka s kladkou.", video: "https://www.youtube.com/embed/N1VKCJHkL1g" },
+                { name: "Pec Deck Machine", desc: "Strojový cvik na hrudník.", video: "https://www.youtube.com/embed/Z57CtFmRMxA" }
+
+            ],
+            1: [
+                { name: "Pull-ups", desc: "Cvik na chrbát s vlastnou váhou.", video: "https://www.youtube.com/embed/eGo4IYlbE5g" },
+                { name: "Lat Pulldown", desc: "Izolovaný cvik na chrbát.", video: "https://www.youtube.com/embed/CAwf7n6Luuc" },
+                { name: "Chin-ups", desc: "Cvik na chrbát s vlastnou váhou.", video: "https://www.youtube.com/embed/brhRXlOhsAM" },
+                { name: "Bent-over Row", desc: "Cvik na stredný chrbát.", video: "https://www.youtube.com/embed/vT2GjY_Umpw" },
+                { name: "Deadlift", desc: "Základný silový cvik na chrbát a nohy.", video: "https://www.youtube.com/embed/op9kVnSso6Q" },
+                { name: "Seated Rows", desc: "Cvik na stredný chrbát.", video: "https://www.youtube.com/embed/GZbfZ033f74" },
+                { name: "Chest Supported Seated Row", desc: "Cvik na stredný chrbát.", video: "https://www.youtube.com/embed/6TSP1TRMUzs" },
+                { name: "T-Bar Row", desc: "Cvik na stredný chrbát.", video: "https://www.youtube.com/embed/j3Igk5nyZE4" },
+                { name: "Seated Rear Fly", desc: "Cvik na zadné deltové svaly.", video: "https://www.youtube.com/embed/ea6v5t8bKXc" }
+
+
+            ],
+            2: [
+                { name: "Bicep Curls", desc: "Izolovaný cvik na biceps.", video: "https://www.youtube.com/embed/ykJmrZ5v0Oo" },
+                { name: "Hammer Curls", desc: "Cvik na biceps a predlaktie.", video: "https://www.youtube.com/embed/zC3nLlEvin4" },
+                { name: "Concentration Curls", desc: "Izolovaný cvik na biceps.", video: "https://www.youtube.com/embed/0AUGkch3tzc" },
+                { name: "Preacher Curl Bench", desc: "Cvik na biceps s oporou.", video: "https://www.youtube.com/embed/fIWP-FRFNU0" },
+                { name: "Overhead Tricep Extension", desc: "Cvik na triceps nad hlavou.", video: "https://www.youtube.com/embed/YbX7Wd8jQ-Q" },
+                { name: "Tricep Pushdown", desc: "Cvik na triceps s kladkou.", video: "https://www.youtube.com/embed/2-LAMcpzODU" },
+                { name: "Tricep Dip", desc: "Cvik na triceps.", video: "https://www.youtube.com/embed/0326dy_-CzM" },
+                { name: "Shoulder Press", desc: "Cvik na ramená.", video: "https://www.youtube.com/embed/qEwKCR5JCog" },
+                { name: "Lateral Raise", desc: "Cvik na bočné deltové svaly.", video: "https://www.youtube.com/embed/3VcKaXpzqRo" },
+                { name: "Front Raise", desc: "Cvik na predné deltové svaly.", video: "https://www.youtube.com/embed/-t7fuZ0KhDA" }
+
+            ],
+            3: [
+                { name: "Plank", desc: "Statický cvik na core.", video: "https://www.youtube.com/embed/pSHjTRCQxIw" },
+                { name: "Crunch", desc: "Brušné svaly.", video: "https://www.youtube.com/embed/Xyd_fa5zoEU" },
+                { name: "Leg Raise", desc: "Cvik na dolné brušné svaly.", video: "https://www.youtube.com/embed/JB2oyawG9KI" },
+                { name: "Russian Twist", desc: "Cvik na šikmé brušné svaly.", video: "https://www.youtube.com/embed/wkD8rjkodUI" },
+                { name: "Bicycle Crunch", desc: "Cvik na brušné svaly.", video: "https://www.youtube.com/embed/9FGilxCbdz8" },
+                { name: "Cable Crunch", desc: "Cvik na brušné svaly s kladkou.", video: "https://www.youtube.com/embed/av7-8igSXTs" }
+
+            ],
+            4: [
+                { name: "Squat", desc: "Základný cvik na nohy.", video: "https://www.youtube.com/embed/ultWZbUMPL8" },
+                { name: "Hack Squat Machine", desc: "Strojový cvik na nohy.", video: "https://www.youtube.com/embed/0tn5K9NlCfo" },
+                { name: "Deadlift", desc: "Cvik na chrbát a nohy.", video: "https://www.youtube.com/embed/op9kVnSso6Q" },
+                { name: "Sumo Deadlift", desc: "Cvik na vnútornú stranu stehien.", video: "https://www.youtube.com/embed/1uDiW5--rAE" },
+                { name: "Bulgarian Split Squat", desc: "Cvik na nohy a zadok.", video: "https://www.youtube.com/embed/2C-uNgKwPLE" },
+                { name: "Leg Press", desc: "Strojový cvik na nohy.", video: "https://www.youtube.com/embed/IZxyjW7MPJQ" },
+                { name: "Lunges", desc: "Cvik na nohy a zadok.", video: "https://www.youtube.com/embed/QOVaHwm-Q6U" },
+                { name: "Leg Extensions", desc: "Izolovaný cvik na predné stehná.", video: "https://www.youtube.com/embed/YyvSfVjQeL0" },
+                { name: "Leg Curls", desc: "Izolovaný cvik na zadné stehná.", video: "https://www.youtube.com/embed/1Tq3QdYUuHs" },
+                { name: "Hip Thrusts", desc: "Cvik na zadok.", video: "https://www.youtube.com/embed/LM8XHLYJoYs" },
+                { name: "Calf Raises", desc: "Cvik na lýtka.", video: "https://www.youtube.com/embed/-M4-G8p8fmc" }
+
+            ]
+        };
+
+        const boxes = document.querySelectorAll(".vyber .box");
+        const details = document.querySelector("#details");
+
+        boxes.forEach((box, index) => {
+            box.addEventListener("click", () => {
+                // Remove active class from all boxes
+                boxes.forEach(b => b.classList.remove("active"));
+                // Add active class to clicked box
+                box.classList.add("active");
+
+                details.innerHTML = "";
+
+                exerciseData[index].forEach(ex => {
+                    const div = document.createElement("div");
+                    div.classList.add("cviky");
+                    div.innerHTML = `
+                    <h3>${ex.name}</h3>
+                    <p>${ex.desc}</p>
+                `;
+                    div.addEventListener("click", () => {
+                        document.getElementById("modal").style.display = "flex";
+                        document.getElementById("modalTitle").textContent = ex.name;
+                        document.getElementById("modalDesc").textContent = ex.desc;
+                        document.getElementById("modalVideo").src = ex.video;
+                    });
+
+                    details.appendChild(div);
+
+                });
+            });
+        });
+        boxes[0].click();
+
+        // zatvaranie popup
+        const modal = document.querySelector("#modal");
+        const close = document.querySelector(".close");
+
+        close.onclick = () => {
+            modal.style.display = "none";
+            document.getElementById("modalVideo").src = "";
+        };
+
+        modal.onclick = (e) => {
+            if (e.target === modal) {
+                modal.style.display = "none";
+                document.getElementById("modalVideo").src = "";
+            }
+        };
+
+        // Close menu when a link is clicked
+        const navLinks = mobileNav.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function () {
+                mobileNav.classList.remove('active');
+                burgerMenu.classList.remove('active');
+            });
+        });
+
+    </script>
+
+    <!-- bottom -->
+    <footer class="footer">
+        <div class="footer-content">
+
+            <div class="footer-box">
+                <h3>FitCesta</h3>
+                <p>Tvoja fitness cesta začína tu. <br> Tréning, jedlo a progres na jednom mieste.</p>
+            </div>
+
+            <div class="footer-box">
+                <h4>Menu</h4>
+                <a href="/PrehladCvikov.html">Prehľad cvikov</a>
+                <a href="/TreningovyPlan.html">Tréningový plán</a>
+                <a href="/Kalorimeter.html">Kalorimeter</a>
+                <a href="/Onas.html">O nás</a>
+            </div>
+
+            <div class="footer-box">
+                <h4>Kontakt</h4>
+                <p>info@fitcesta.sk</p>
+                <p>Slovensko 🇸🇰</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 FitCesta. Všetky práva vyhradené.
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,410 @@
+body {
+    margin: 0%;
+    background-image: url(./obraz/jedlo3.jpg);
+    background-size: cover;
+    backdrop-filter: blur(0px);
+    height: 100%;
+}
+
+html {
+    height: 100%;
+    overscroll-behavior: none;
+}
+
+.mobile-header {
+    display: none;
+}
+
+.header {
+
+    width: 100%;
+    height: 100px;
+    background-color: #D4AF37;
+    color: white;
+    text-align: left;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    align-items: center;
+    box-shadow: -1px 5px 16px -1px rgba(0, 0, 0, 0.75);
+}
+
+a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+    padding-right: 50px;
+}
+
+a:hover {
+    color: black;
+    font-weight: bold;
+}
+
+.logo {
+    width: 50px;
+    margin-bottom: -5px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Montserrat', sans-serif;
+
+}
+
+.search-container {
+    max-width: 500px;
+    margin: 150px auto 20px;
+    position: relative;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 12px;
+    font-size: 20px;
+    border: 2px solid #D4AF37;
+    border-radius: 15px;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 12px 16px 36px -14px rgba(0, 0, 0, 0.75);
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: #4d10f4;
+    box-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+}
+
+.search-results {
+    font-family: 'Montserrat', sans-serif;
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(232, 231, 231, 0.758);
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.search-result-item {
+    font-family: 'Montserrat', sans-serif;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.search-result-item:hover {
+    background-color: #D4AF37;
+    color: white;
+}
+
+.selected-food {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    margin-top: -15px;
+    padding-bottom: 40px;
+    font-size: 20px;
+    font-weight: bold;
+    color: black;
+
+}
+
+
+
+.buttonCalculate {
+    background-color: #D4AF37;
+    border-radius: 8px;
+    padding: 10px 20px;
+    margin-left: 20px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 6px 8px 37px -9px rgba(0, 0, 0, 0.75);
+}
+
+.buttonCalculate:hover {
+    background: #a88b2b;
+}
+
+.calculator {
+    padding-bottom: 300px;
+    margin-top: 20px;
+    display: grid;
+    padding-top: 100px;
+    gap: 30px;
+    justify-content: center;
+    grid-template-columns: repeat(2, auto);
+}
+
+.box1 {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    width: 500px;
+    height: 100px;
+    border-radius: 24px;
+    padding: 32px;
+    border: 1px solid #d4af37;
+    margin-bottom: 50px;
+    color: black;
+
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(295deg, rgba(255, 255, 255, 0.6) 30.45%, rgba(212, 230, 255, 0.62) 119.3%);
+    backdrop-filter: blur(6px);
+    box-shadow: 12px 16px 36px -14px rgba(0, 0, 0, 0.75);
+}
+
+.box1 input {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    width: 80px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid #d4af37;
+    color: black;
+    font-size: 18px;
+    box-shadow: 12px 16px 36px -14px rgba(0, 0, 0, 0.75);
+}
+
+.box {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    width: 500px;
+    height: 100px;
+    border-radius: 24px;
+    padding: 32px;
+    border: 1px solid #d4af37;
+    margin-bottom: 50px;
+    color: black;
+    font-size: 25px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(295deg, rgba(255, 255, 255, 0.6) 30.45%, rgba(212, 230, 255, 0.62) 119.3%);
+    backdrop-filter: blur(6px);
+    box-shadow: 12px 16px 36px -14px rgba(0, 0, 0, 0.75);
+}
+
+/* bottom */
+.footer {
+    background-color: black;
+    color: white;
+    padding-top: 60px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 0 10%;
+}
+
+.footer-box {
+    max-width: 300px;
+}
+
+.footer-box h3,
+.footer-box h4 {
+    margin-bottom: 15px;
+    color: #d7d7d7;
+}
+
+.footer-box a {
+    display: block;
+    color: #ccc;
+    text-decoration: none;
+    margin-bottom: 8px;
+}
+
+.footer-box a:hover {
+    color: #D4AF37;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 14px;
+    color: #aaa;
+    border-top: 1px solid #333;
+}
+
+/* Burger Menu Styles */
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px 20px;
+    margin-right: 20px;
+    justify-content: center;
+}
+
+.burger-menu span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 5px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.burger-menu.active span:nth-child(1) {
+    transform: rotate(45deg) translate(11px, 11px);
+}
+
+.burger-menu.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+.mobile-nav {
+    display: none;
+    position: absolute;
+    top: 100px;
+    left: 0;
+    width: 100%;
+    background-color: #D4AF37B3;
+    flex-direction: column;
+    padding: 20px 0;
+    box-shadow: -1px 5px 16px -1px rgba(0, 0, 0, 0.75);
+    z-index: 1000;
+}
+
+.mobile-nav.active {
+    display: flex;
+}
+
+.mobile-nav a {
+    padding: 15px 20px;
+    display: block;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background-color 0.3s;
+}
+
+.mobile-nav a:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* 📱 MOBILE */
+@media (max-width: 900px) {
+
+    .mobile-header {
+        width: 100%;
+        height: 100px;
+        background-color: #D4AF37f3;
+        color: white;
+        text-align: left;
+        font-family: 'Montserrat', sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: -1px 5px 16px -1px rgba(0, 0, 0, 0.75);
+    }
+
+    .burger-menu {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    /* Responsive Search Container */
+    .search-container {
+        max-width: 90%;
+        margin: 120px auto 20px;
+    }
+
+    #searchInput {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .search-results {
+        font-size: 14px;
+    }
+
+    /* Responsive Calculator Layout */
+    .calculator {
+        padding-bottom: 50px;
+        margin-top: 0;
+        display: grid;
+        padding-top: 20px;
+        gap: 20px;
+        justify-content: center;
+        grid-template-columns: 1fr;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .card {
+        padding: 10px;
+    }
+
+    /* Responsive Boxes */
+    .box1,
+    .box {
+        width: 90%;
+        max-width: 90%;
+        height: auto;
+        min-height: 80px;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 16px;
+    }
+
+    .box1 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .box1 input {
+        width: 100%;
+        max-width: 200px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .selected-food {
+        font-size: 16px;
+        padding-bottom: 10px;
+        margin-top: 0;
+    }
+
+    .buttonCalculate {
+        width: 100%;
+        max-width: 200px;
+        padding: 10px 15px;
+        margin-left: 0;
+        font-size: 14px;
+    }
+
+    .box {
+        font-size: 18px;
+        min-height: 60px;
+    }
+
+    .footer-content {
+        margin-bottom: 100px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    a {
+        padding: 0;
+    }
+}

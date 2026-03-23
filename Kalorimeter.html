@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="kalorimeter.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalorimeter</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="mobile-header">
+        <p style="padding-left: 10%; flex: 1;"><b><a href="/index.html">FitCesta</a></b></p>
+        <button class="burger-menu" id="burger-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="/PrehladCvikov.html">Prehľad cvikov</a>
+        <a href="/TreningovyPlan.html">Treningový plán</a>
+        <a href="/Kalorimeter.html">Kalorimeter</a>
+        <a href="/Onas.html">O nás</a>
+    </div>
+    <div class="nav-links">
+        <div class="header">
+            <p style="padding-right: 45%; padding-left: 50px;"><b><a href="/index.html">FitCesta</a></b></p>
+            <a href="/PrehladCvikov.html">
+                <p>Prehľad cvikov</p>
+            </a>
+            <a href="/TreningovyPlan.html">
+                <p>Treningový plán</p>
+            </a>
+            <a href="/Kalorimeter.html">
+                <p style="color: #574619;">Kalorimeter</p>
+            </a>
+            <a href="/Onas.html">
+                <p style="margin-right: 60px;">O nás</p>
+            </a>
+            <a href="/index.html"> <img class="logo" src="/obraz/Screenshot_2026-02-24_122527-removebg-preview(1).png"
+                    alt="logo"></a>
+        </div>
+    </div>
+
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Hľadaj jedlo..." />
+        <div id="searchResults" class="search-results"></div>
+    </div>
+    <div class="card">
+        <div class="calculator">
+            <div class="box1">
+                <div id="selectedFood" class="selected-food"></div>
+                <input type="number" id="grams" placeholder="gramy" />
+                <button class="buttonCalculate" onclick="calculate()">Vypočítať kalórie</button>
+            </div>
+            <div class="box">
+                <div id="result" style="margin-top: 10px; font-weight: bold;"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        //burger menu
+        const burgerMenu = document.getElementById('burger-menu');
+        const mobileNav = document.getElementById('mobile-nav');
+
+        burgerMenu.addEventListener('click', function () {
+            mobileNav.classList.toggle('active');
+            burgerMenu.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        const navLinks = mobileNav.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function () {
+                mobileNav.classList.remove('active');
+                burgerMenu.classList.remove('active');
+            });
+        });
+
+        const supabaseUrl = "https://vskxiljjzctdzphtsftl.supabase.co";
+        const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZza3hpbGpqemN0ZHpwaHRzZnRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE2Njk2MjIsImV4cCI6MjA4NzI0NTYyMn0.9tMdgGwrcVA2OsEeKemAbvC7673J7c35odPMjceR8zE";
+        const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        let selectedFood = null;
+
+        const searchInput = document.getElementById("searchInput");
+        const searchResults = document.getElementById("searchResults");
+        const selectedFoodDiv = document.getElementById("selectedFood");
+
+
+        searchInput.addEventListener("input", async (e) => {
+            const query = e.target.value.toLowerCase().trim();
+
+            if (query.length === 0) {
+                searchResults.innerHTML = "";
+                return;
+            }
+
+            const { data, error } = await supabaseClient
+                .from('Food')
+                .select('id, name, serving');
+
+            if (error) {
+                console.error("Error fetching foods:", error);
+                return;
+            }
+
+            const filtered = data.filter(food =>
+                food.name && food.name.toLowerCase().includes(query)
+            ).sort((a, b) => {
+                const aStartsWith = a.name.toLowerCase().startsWith(query);
+                const bStartsWith = b.name.toLowerCase().startsWith(query);
+                if (aStartsWith && !bStartsWith) return -1;
+                if (!aStartsWith && bStartsWith) return 1;
+                return 0;
+            }).slice(0, 5);
+
+            searchResults.innerHTML = "";
+            filtered.forEach(food => {
+                const resultDiv = document.createElement("div");
+                resultDiv.className = "search-result-item";
+                resultDiv.textContent = food.name;
+                resultDiv.style.cursor = "pointer";
+                resultDiv.style.padding = "8px";
+                resultDiv.style.borderBottom = "1px solid #ddd";
+
+                resultDiv.addEventListener("click", () => {
+                    selectFood(food);
+
+                });
+
+                searchResults.appendChild(resultDiv);
+            });
+        });
+
+        function selectFood(food) {
+            selectedFood = food;
+            searchInput.value = "";
+            searchResults.innerHTML = "";
+            searchInput.placeholder = food.name;
+            selectedFoodDiv.textContent = food.name + " (" + food.serving + " kcal/100g)";
+        }
+
+        function calculate() {
+            const grams = parseFloat(document.getElementById("grams").value);
+            if (!selectedFood || !selectedFood.serving || isNaN(grams)) {
+                alert("Prosím, vyberte jedlo a zadejte správné množství v gramech.");
+                return;
+            }
+
+            const total = (selectedFood.serving / 100) * grams;
+            document.getElementById("result").textContent =
+                "Kalórie: " + total.toFixed(2);
+        }
+    </script>
+
+
+    <!-- bottom -->
+    <footer class="footer">
+        <div class="footer-content">
+
+            <div class="footer-box">
+                <h3>FitCesta</h3>
+                <p>Tvoja fitness cesta začína tu. <br> Tréning, jedlo a progres na jednom mieste.</p>
+            </div>
+
+            <div class="footer-box">
+                <h4>Menu</h4>
+                <a href="/PrehladCvikov.html">Prehľad cvikov</a>
+                <a href="/TreningovyPlan.html">Tréningový plán</a>
+                <a href="/Kalorimeter.html">Kalorimeter</a>
+                <a href="/Onas.html">O nás</a>
+            </div>
+
+            <div class="footer-box">
+                <h4>Kontakt</h4>
+                <p>info@fitcesta.sk</p>
+                <p>Slovensko 🇸🇰</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 FitCesta. Všetky práva vyhradené.
+        </div>
+    </footer>
+
+
+</body>
+
+</html>

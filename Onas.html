@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="onas.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O nás</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- mobile header -->
+    <div class="mobile-header">
+        <p style="padding-left: 10%; flex: 1;"><b><a href="/index.html">FitCesta</a></b></p>
+        <button class="burger-menu" id="burger-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="/PrehladCvikov.html">Prehľad cvikov</a>
+        <a href="/TreningovyPlan.html">Treningový plán</a>
+        <a href="/Kalorimeter.html">Kalorimeter</a>
+        <a href="/Onas.html">O nás</a>
+    </div>
+    <div class="mainimage">
+        <div class="nav-links">
+            <nav class="header">
+                <p style="padding-right: 45%; padding-left: 50px;"><b><a href="/index.html">FitCesta</a></b></p>
+                <a href="/PrehladCvikov.html">
+                    <p>Prehľad cvikov</p>
+                </a>
+                <a href="/TreningovyPlan.html">
+                    <p>Treningový plán</p>
+                </a>
+                <a href="/Kalorimeter.html">
+                    <p>Kalorimeter</p>
+                </a>
+                <a href="/Onas.html">
+                    <p style="margin-right: 60px; color: #574619;">O nás</p>
+                </a>
+                <a href="/index.html"> <img class="logo"
+                        src="/obraz/Screenshot_2026-02-24_122527-removebg-preview(1).png" alt="logo"></a>
+            </nav>
+        </div>
+        <div class="OnasBox">
+            <h1>O nás</h1>
+            <p>Fitness pre nás nie je len o svaloch, ale o disciplíne, zdraví a správnych návykoch. Vytvorili sme tento
+                web pre všetkých, ktorí chcú na sebe pracovať či už sú začiatočníci alebo pokročilí.</p>
+        </div>
+    </div>
+    <div class="boxy">
+
+        <div class="box">
+            <h1>Zdravý životný štýl</h1>
+            <p><b>Sme tím ľudí, ktorých spája vášeň pre fitness, zdravý životný štýl a technológie. <br>Túto webovú
+                    stránku
+                    sme
+                    vytvorili s cieľom poskytnúť používateľom prehľadné, užitočné a praktické informácie zo sveta
+                    tréningu,
+                    pohybu a zdravia.</b></p>
+
+        </div>
+        <div class="box2">
+            <h1>Konzistentnosť</h1>
+            <p><b>Zameriavame sa na obsah, ktorý je zrozumiteľný pre začiatočníkov, no zároveň prínosný aj pre
+                    pokročilých.
+                    <br>Veríme, že správne informácie, konzistentnosť a rozumný prístup sú kľúčom k dlhodobým
+                    výsledkom.</b>
+            </p>
+
+        </div>
+    </div>
+    <div class="box3">
+        <h1>Miesto kde toto všetko nájdete</h1>
+        <p><b>Naším cieľom je vytvoriť miesto, kde si každý nájde motiváciu, inšpiráciu a nástroje na to, aby mohol
+                pracovať na sebe, zlepšovať svoju kondíciu a cítiť sa lepšie každý deň.</b></p>
+    </div>
+
+    <script>
+        //burger menu
+        const burgerMenu = document.getElementById('burger-menu');
+        const mobileNav = document.getElementById('mobile-nav');
+
+        burgerMenu.addEventListener('click', function () {
+            mobileNav.classList.toggle('active');
+            burgerMenu.classList.toggle('active');
+        });
+        // Close menu when a link is clicked
+        const navLinks = mobileNav.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function () {
+                mobileNav.classList.remove('active');
+                burgerMenu.classList.remove('active');
+            });
+        });
+    </script>
+
+    <!-- bottom -->
+    <footer class="footer">
+        <div class="footer-content">
+
+            <div class="footer-box">
+                <h3>FitCesta</h3>
+                <p>Tvoja fitness cesta začína tu. <br> Tréning, jedlo a progres na jednom mieste.</p>
+            </div>
+
+            <div class="footer-box">
+                <h4>Menu</h4>
+                <a href="/PrehladCvikov.html">Prehľad cvikov</a>
+                <a href="/TreningovyPlan.html">Tréningový plán</a>
+                <a href="/Kalorimeter.html">Kalorimeter</a>
+                <a href="/Onas.html">O nás</a>
+            </div>
+
+            <div class="footer-box">
+                <h4>Kontakt</h4>
+                <p>info@fitcesta.sk</p>
+                <p>Slovensko 🇸🇰</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 FitCesta. Všetky práva vyhradené.
+        </div>
+    </footer>
+</body>
+
+</html>

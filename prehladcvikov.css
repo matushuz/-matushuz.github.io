@@ -1,0 +1,437 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url(./obraz/prehladcvikov.jpg);
+    background-size: cover;
+}
+
+html {
+    overscroll-behavior: none;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Montserrat', sans-serif;
+
+}
+
+.row {
+    margin-top: 7vw;
+    display: flex;
+    justify-content: left;
+    gap: 20px;
+    margin-bottom: 200px;
+}
+
+.header {
+
+    width: 100%;
+    height: 100px;
+    background-color: #D4AF37;
+    color: white;
+    text-align: left;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    align-items: center;
+    box-shadow: -1px 5px 16px -1px rgba(0, 0, 0, 0.75);
+}
+
+.mobile-header {
+    display: none;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+    padding-right: 50px;
+}
+
+a:hover {
+    color: black;
+    font-weight: bold;
+}
+
+
+.logo {
+    width: 50px;
+    margin-bottom: -5px;
+}
+
+
+
+
+.vyber {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 250px;
+    margin: 24px;
+    padding: 16px;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+
+}
+
+
+.box {
+    display: block;
+    width: 100%;
+    border: 1px solid #ccc;
+    padding: 16px;
+    border-radius: 6px;
+    background: rgb(245, 245, 245);
+    box-sizing: border-box;
+    min-height: 80px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+}
+
+.box.active {
+    background-color: rgb(210, 210, 210);
+    /* Change to your desired color */
+    color: white;
+    /* Adjust text color if needed */
+    border-color: #f4bf14;
+    scale: 0.95;
+    transition: 0.2s;
+}
+
+.cviky {
+    display: block;
+    border: 1px solid #ccc;
+    padding: 12px;
+    border-radius: 6px;
+    background: #f0f0f0;
+    box-sizing: border-box;
+    min-height: 70px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    /* Animacia pre boxi s cvikmi */
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeUp 0.4s ease forwards;
+    transition: 0.2s;
+
+}
+
+.cviky:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    background: linear-gradient(295deg, rgba(197, 184, 35, 0.45) 30.45%, rgba(212, 230, 255, 0.62) 119.3%);
+
+}
+
+.vyber .box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Pridanie sipky po nabehnuti mysky na cvik */
+.cviky h3::after {
+    content: " →";
+    opacity: 0;
+    transition: 0.2s;
+}
+
+.cviky:hover h3::after {
+    opacity: 1;
+}
+
+h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    color: #D4AF37;
+}
+
+.box p {
+    margin: 0;
+    color: #444;
+    font-size: .95rem;
+}
+
+.details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 60%;
+    margin-left: 40px;
+    align-items: flex-start;
+    font-family: 'Montserrat', sans-serif;
+    border-left: 4px solid #D4AF37;
+    padding-left: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 0.3fr));
+
+}
+
+.details .box {
+    width: 250px;
+}
+
+@media (max-width: 600px) {
+    .vyber {
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .vyber .box {
+        padding: 12px;
+    }
+}
+
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* mobil */
+@media (max-width: 600px) {
+    .header {
+        height: 70px;
+        padding: 0 16px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+}
+
+/* popup pre cviky */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal-content {
+    background: white;
+    padding: 24px;
+    max-width: 600px;
+    width: 90%;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    animation: scaleIn 0.25s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close {
+    font-size: 28px;
+    cursor: pointer;
+    float: right;
+}
+
+.whitebar {
+    background-color: white;
+    height: 20vw;
+    color: black;
+}
+
+.blackbar {
+    background-color: rgba(0, 0, 0, 0.897);
+    height: 20vw;
+    color: white;
+}
+
+/* bottom */
+.footer {
+    background-color: black;
+    color: white;
+    padding-top: 60px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 0 10%;
+}
+
+.footer-box {
+    max-width: 300px;
+}
+
+.footer-box h3,
+.footer-box h4 {
+    margin-bottom: 15px;
+    color: #d7d7d7;
+}
+
+.footer-box a {
+    display: block;
+    color: #ccc;
+    text-decoration: none;
+    margin-bottom: 8px;
+}
+
+.footer-box a:hover {
+    color: #D4AF37;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 14px;
+    color: #aaa;
+    border-top: 1px solid #333;
+}
+
+/* Burger Menu Styles */
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px 20px;
+    margin-right: 20px;
+    justify-content: center;
+}
+
+.burger-menu span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 5px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.burger-menu.active span:nth-child(1) {
+    transform: rotate(45deg) translate(11px, 11px);
+}
+
+.burger-menu.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+.mobile-nav {
+    display: none;
+    position: absolute;
+    top: 100px;
+    left: 0;
+    width: 100%;
+    background-color: #D4AF37e2;
+    flex-direction: column;
+    padding: 20px 0;
+    box-shadow: -1px 5px 16px -1px rgba(0, 0, 0, 0.75);
+    z-index: 1000;
+}
+
+.mobile-nav.active {
+    display: flex;
+}
+
+.mobile-nav a {
+    padding: 15px 20px;
+    display: block;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background-color 0.3s;
+}
+
+.mobile-nav a:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+
+/* 📱 mobile */
+@media (max-width: 900px) {
+    .mobile-header {
+        width: 100%;
+        height: 100px;
+        background-color: #D4AF37B3;
+        color: white;
+        text-align: left;
+        font-family: 'Montserrat', sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: -1px 5px 16px -1px rgba(0, 0, 0, 0.75);
+    }
+
+    .burger-menu {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .row {
+        flex-direction: column;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 0;
+        gap: 0;
+    }
+
+    .vyber {
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 16px;
+        gap: 12px;
+        justify-content: center;
+        border: none;
+        background: none;
+    }
+
+    .vyber .box {
+        flex: 1;
+        min-width: 120px;
+        max-width: 150px;
+        padding: 12px;
+        min-height: 70px;
+    }
+
+    .details {
+        width: 90%;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+        border: none;
+        border-top: 4px solid #D4AF37;
+        padding: 15px;
+        margin: 0;
+        gap: 10px;
+    }
+
+    .details .box {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    a {
+        padding: 0;
+    }
+}
